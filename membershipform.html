@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Club Membership Fee Calculator</title>
+    <style>
+        body {
+            font-family: 'Arial Narrow';
+        }
+        h2 {
+            text-align: center;
+            font-weight: bold;
+            font-size: larger;
+        }
+        form {
+            width: 420px;
+            margin: 0 auto;
+            border: 1px solid #000;
+            padding: 15px;
+        }
+        fieldset {
+            border: 1px solid #ccc;
+            margin-top: 10px;
+            padding: 10px 15px;
+        }
+        .name-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .name-row label {
+            margin-right: 10px;
+        }
+        .name-row input[type="text"] {
+            width: 200px;
+            padding: 5px;
+            border: 1px solid #000;
+            height: 15px;
+        }
+        .middle-section {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .left-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .right-column {
+            flex: 1;
+        }
+        .button {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .button button {
+            background: #fff;
+            padding: 0.6rem 2rem;
+            text-align: center;
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+<body>
+    <form action="processform.php" method="post">
+        <h2>Membership Fee Calculator</h2>
+        <div class="name-row">
+            <label>Customer Name:</label>
+            <input type="text" name="name" required>
+        </div>
+        <div class="middle-section">
+            <div class="left-column">
+                <fieldset>
+                    <legend>Type of Membership</legend>
+                    <input type="radio" name="membership" value="adult" required> Standard Adult<br>
+                    <input type="radio" name="membership" value="child" required> Child (age 12 and under)<br>
+                    <input type="radio" name="membership" value="student" required> Student<br>
+                    <input type="radio" name="membership" value="senior" required> Senior Citizen (age 65 and over)<br>
+                </fieldset>
+                <fieldset>
+                    <legend>Membership Length</legend>
+                    <input type="number" name="months" min="1" max="24" required><br><br>
+                </fieldset>
+            </div>
+            <div class="right-column">
+                <fieldset>
+                    <legend>Options</legend>
+                    <input type="checkbox" name="option[]" value="yoga"> Yoga<br>
+                    <input type="checkbox" name="option[]" value="karate"> Karate<br>
+                    <input type="checkbox" name="option[]" value="personal"> Personal Trainer<br>
+                </fieldset>
+            </div>
+        </div>
+        <div class="button">
+            <button type="submit" class="btn btn-submit">Submit Form</button>
+            <button type="reset" class="btn">RESET</button>
+        </div>
+    </form>
+</body>
+</html>
